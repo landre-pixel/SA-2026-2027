@@ -6,10 +6,6 @@
     --texte:#1d2633;--secondaire:#5e6875;--fond:#f8f9fc;
     --bordure:#dde3eb;--blanc:#fff
 }
-.error-message {
-    color: #dc3545 !important;
-    font-weight: bold;
-}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--fond);color:var(--texte);font:italic 16px/1.5 "Blogger Sans",Arial,sans-serif}
@@ -170,6 +166,43 @@ input:focus{outline:2px solid #98b4ec}
 .pastille{width:38px;height:38px;border-radius:8px}
 .ligne-jeu strong,.ligne-jeu small{display:block}
 .ligne-jeu small{color:var(--secondaire);font-size:.82rem}
+
+/* Jeu1 - Will you escape ? */
+.titre_jeu {
+    display: block;
+    text-align: center;
+    font-size: 50px;
+    margin: 20px auto;
+    color: #172b50;
+}
+.instructions{
+    display: block;
+    text-align: center;
+    padding: 30px;
+}
+.chrono_and_status{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 330px;
+    width: 100%;
+    padding: 12px 20px;
+    max-width: 835px;
+    margin: auto;
+    background-color: #172b50;
+    color: #dce5f8;
+}
+.map_jeu1{
+    margin-bottom: 20px;
+}
+.img_map_jeu1{
+    display: block;
+    align-items: center;
+    margin: auto;
+    width: 835px;
+    height: 529px;
+    border: 3px solid #172b50;
+}
 
 /* Pied de page */
 footer{
