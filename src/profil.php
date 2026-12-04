@@ -1,5 +1,7 @@
+
 <?php
 session_start();
+
 if (!isset($_SESSION["login"])) {
     header("Location: connexion.php");
     exit();
@@ -7,30 +9,47 @@ if (!isset($_SESSION["login"])) {
 
 $login = htmlspecialchars($_SESSION["login"], ENT_QUOTES, "UTF-8");
 
-?>
+require("fonctions.php");
 
+$connexion = connecter("localhost", "sae26_user", "password");
+mysqli_select_db($connexion, "sae26");
+
+$sql = "SELECT date_inscription FROM users WHERE login = ?";
+$stmt = mysqli_prepare($connexion, $sql);
+
+mysqli_stmt_bind_param($stmt, "s", $_SESSION["login"]);
+mysqli_stmt_execute($stmt);
+
+$resultat = mysqli_stmt_get_result($stmt);
+$user = mysqli_fetch_assoc($resultat);
+
+$dateInscription = $user["date_inscription"];
+
+mysqli_stmt_close($stmt);
+deconnecter($connexion);
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeu 1 - SmartGames</title>
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu 1 - SmartGames</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <header class="entete">
-  <a class="logo" href="../../index.php">
-    <img class="logo-image" src="../img/logo.png" alt="Logo SmartGames">
-    <span>SmartGames</span>
-  </a>
+    <a class="logo" href="../../index.php">
+        <img class="logo-image" src="../img/logo.png" alt="Logo SmartGames">
+        <span>SmartGames</span>
+    </a>
 
-  <nav>
-    <a href="../../index.php">Accueil</a>
-    <a href="jeux.php">Jeux</a>
-    <a class="bouton bouton-secondaire" href="deconnexion.php">Déconnexion</a>
-    <a class="bouton bouton-profil" href="profil.php">Profil</a>
-  </nav>
+    <nav>
+        <a href="../../index.php">Accueil</a>
+        <a href="jeux.php">Jeux</a>
+        <a class="bouton bouton-secondaire" href="deconnexion.php">Déconnexion</a>
+        <a class="bouton bouton-profil" href="profil.php">Profil</a>
+    </nav>
 </header>
 
 <main class="page-profil">
@@ -77,21 +96,17 @@ $login = htmlspecialchars($_SESSION["login"], ENT_QUOTES, "UTF-8");
             <dl>
                 <div>
                     <dt>Nom d'utilisateur</dt>
-                    <dd><?php echo $login;?></dd>
+                    <dd><?php echo $login; ?></dd>
                 </div>
 
                 <div>
                     <dt>Inscription</dt>
-                    <dd><?php
-                        $mois = [
-                                1 => "Janvier", 2 => "Février", 3 => "Mars",
-                                4 => "Avril", 5 => "Mai", 6 => "Juin",
-                                7 => "Juillet", 8 => "Août", 9 => "Septembre",
-                                10 => "Octobre", 11 => "Novembre", 12 => "Décembre"
-                        ];
-
-                        echo $mois[(int)date("n")] . " " . date("Y");
-                        ?></dd>
+                    <dd>
+                        <?php
+                        $date = new DateTime($dateInscription);
+                        echo $date->format("d/m/Y");
+                        ?>
+                    </dd>
                 </div>
             </dl>
         </section>
@@ -141,6 +156,7 @@ $login = htmlspecialchars($_SESSION["login"], ENT_QUOTES, "UTF-8");
         <section class="carte-profil modification-mdp" id="mdp">
             <h2>Modifier mon mot de passe</h2>
             <p>Pour sécuriser votre compte, saisissez votre nouveau mot de passe.</p>
+
             <?php
             if (isset($_GET['error'])) {
                 echo '<p style="color: red;">Erreur : ';
@@ -148,6 +164,7 @@ $login = htmlspecialchars($_SESSION["login"], ENT_QUOTES, "UTF-8");
                 else echo 'Une erreur est survenue lors de la modification.';
                 echo '</p>';
             }
+
             if (isset($_GET['success']) && $_GET['success'] == 1) {
                 echo '<p style="color: green;" id="confirmation">Mot de passe modifié avec succès !</p>';
             }
@@ -156,6 +173,7 @@ $login = htmlspecialchars($_SESSION["login"], ENT_QUOTES, "UTF-8");
             <form action="update_passwd.php" method="POST">
                 <label for="nouveau-mdp">Nouveau mot de passe</label>
                 <input id="nouveau-mdp" type="password" name="password" placeholder="Nouveau mot de passe" required>
+
                 <label for="confirmation-mdp">Confirmer le nouveau mot de passe</label>
                 <input id="confirmation-mdp" type="password" name="password_confirm" placeholder="Confirmer le mot de passe" required>
 
@@ -163,13 +181,13 @@ $login = htmlspecialchars($_SESSION["login"], ENT_QUOTES, "UTF-8");
                     Enregistrer les modifications
                 </button>
             </form>
-        </section> 
+        </section>
     </div>
 </main>
 
 <footer>
     <p>SmartGames - SAE 3 BUT Informatique</p>
-    
 </footer>
+
 </body>
 </html>
