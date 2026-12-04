@@ -67,6 +67,9 @@
             if ($_GET['error'] == 5) {
                 echo "<p class='error-message'>Erreur : mot de passe invalide ou longueur incorrecte.</p>";
             }
+	    if ($_GET['error'] == 6) {
+                echo "<p class='error-message'>Erreur : trop de tentatives d'inscription. Veuillez réessayer dans 24 heures.</p>";
+            }
         }
         ?>
 

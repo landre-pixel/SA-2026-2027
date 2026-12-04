@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -36,6 +35,28 @@ if (isset($_POST["login"], $_POST["password"], $_POST["password_confirm"])) {
             $db = mysqli_select_db($connexion, $base);
 
             if ($db) {
+		$ip = $_SERVER["REMOTE_ADDR"] ?? "0.0.0.0";
+
+                $sqlRate = "SELECT COUNT(*) AS total FROM tentatives_inscription WHERE ip_address = ? AND created_at >= (NOW() - INTERVAL 24 HOUR)";
+                $stmtRate = mysqli_prepare($connexion, $sqlRate);
+                mysqli_stmt_bind_param($stmtRate, "s", $ip);
+                mysqli_stmt_execute($stmtRate);
+                $resRate = mysqli_stmt_get_result($stmtRate);
+                $rowRate = mysqli_fetch_assoc($resRate);
+                $nbTentatives = (int) ($rowRate["total"] ?? 0);
+                mysqli_stmt_close($stmtRate);
+
+                if ($nbTentatives >= 3) {
+                    deconnecter($connexion);
+                    header("Location: inscription.php?error=6");
+                    exit;
+                }
+
+                $sqlInsertIp = "INSERT INTO tentatives_inscription (ip_address) VALUES (?)";
+                $stmtIp = mysqli_prepare($connexion, $sqlInsertIp);
+                mysqli_stmt_bind_param($stmtIp, "s", $ip);
+                mysqli_stmt_execute($stmtIp);
+                mysqli_stmt_close($stmtIp);
                 $sql = "SELECT * FROM $table WHERE login = ?";
                 $stmt = mysqli_prepare($connexion, $sql);
                 mysqli_stmt_bind_param($stmt, "s", $login);
