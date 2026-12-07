@@ -1,7 +1,16 @@
 <?php
 session_start();
-
+if (
+    !isset($_POST["captcha"]) || !isset($_SESSION["captcha_reponse"]) ||
+    (int)$_POST["captcha"] !== (int)$_SESSION["captcha_reponse"]
+) {
+    unset($_SESSION["captcha_reponse"]);
+    header("Location: inscription.php?error=captcha");
+    exit();
+}
+unset($_SESSION["captcha_reponse"]);
 require("fonctions.php");
+
 
 if (isset($_POST["login"], $_POST["password"], $_POST["password_confirm"])) {
     $login = $_POST["login"];

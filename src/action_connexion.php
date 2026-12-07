@@ -1,11 +1,9 @@
-
 <?php
 session_start();
 require("fonctions.php");
 
 if (isset($_POST["login"], $_POST["password"])) {
     $login = $_POST["login"];
-
     $password = md5($_POST["password"]);
 
     $connexion = connecter("localhost", "sae26_user", "password");
@@ -30,18 +28,31 @@ if (isset($_POST["login"], $_POST["password"])) {
                     session_regenerate_id(true);
 
                     $_SESSION["login"] = $row["login"];
-                    $_SESSION["role"] = $row["role"];   
+                    $_SESSION["role"] = $row["role"];
 
+                    $token = bin2hex(random_bytes(32));
+                    $sqlToken = "UPDATE $table SET remember_token = ? WHERE login = ?";
+                    $stmtToken = mysqli_prepare($connexion, $sqlToken);
+                    mysqli_stmt_bind_param($stmtToken, "ss", $token, $row["login"]);
+                    mysqli_stmt_execute($stmtToken);
+                    mysqli_stmt_close($stmtToken);
+
+                    setcookie("smartgames_remember", $token, [
+                        "expires"  => time() + (86400 * 30),
+                        "path"     => "/",
+                        "secure"   => false,
+                        "httponly" => true,
+                        "samesite" => "Lax",
+                    ]);
 
                     mysqli_stmt_close($stmt);
                     deconnecter($connexion);
-		    if ($login == "adminsys") {
+                    if ($login == "adminsys") {
                         header("Location: adminsys.php");
                         exit();
                     }
                     header("Location: profil.php");
                     exit();
-
                 } else {
                     mysqli_stmt_close($stmt);
                     deconnecter($connexion);
@@ -63,7 +74,6 @@ if (isset($_POST["login"], $_POST["password"])) {
         header("Location: connexion.php?error=3");
         exit();
     }
-
 } else {
     header("Location: connexion.php?error=2");
     exit();
