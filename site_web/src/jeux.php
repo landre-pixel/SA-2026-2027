@@ -3,32 +3,29 @@ session_start();
 
 if (!isset($_SESSION["login"]) ||
         !isset($_SESSION["role"]) ||
-        ($_SESSION["role"] != "joueur" &&
-                $_SESSION["role"] != "adminweb" &&
-                $_SESSION["role"] != "adminsys")) {
+        !in_array($_SESSION["role"], ["joueur", "adminweb", "adminsys"], true)) {
     header("Location: connexion.php");
     exit();
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeu 1 - SmartGames</title>
+    <title>Jeux - SmartGames</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <header class="entete">
-    <a class="logo" href="../index.php">
+    <a class="logo" href="../../index.php">
         <img class="logo-image" src="../img/logo.png" alt="Logo SmartGames">
         <span>SmartGames</span>
     </a>
 
     <nav>
-        <a href="../index.php">Accueil</a>
-        <a class="actif" href="../../index.php#jeux">Jeux</a>
+        <a href="../../index.php">Accueil</a>
+        <a class="actif" href="jeux.php">Jeux</a>
         <a class="bouton bouton-secondaire" href="deconnexion.php">Déconnexion</a>
         <a class="bouton bouton-profil" href="profil.php">Profil</a>
     </nav>
@@ -38,58 +35,41 @@ if (!isset($_SESSION["login"]) ||
     <div class="fil-ariane">
         <a href="../../index.php">Accueil</a>
         <span>/</span>
-        Jeu 1
+        Jeux
     </div>
 
     <section class="bandeau-module">
-        <p class="sur-titre">Module de jeu</p>
-        <h1>Jeu 1</h1>
-        <p>
-            Bienvenue dans ce module de la plateforme SmartGames.
-            Le contenu et les règles seront définis ultérieurement.
-        </p>
+        <p class="sur-titre">Espace de jeu</p>
+        <h1>Nos jeux</h1>
+        <p>Choisissez un jeu et tentez de relever le défi proposé par SmartGames.</p>
     </section>
 
     <section class="zone-jeu">
         <div class="titre-zone-jeu">
             <div>
-                <p class="sur-titre">Espace de jeu</p>
-                <h2>Zone de jeu</h2>
+                <p class="sur-titre">Jeu disponible</p>
+                <h2>Will you escape ?</h2>
             </div>
-
-            <span class="statut-module">Module de démonstration</span>
+            <span class="statut-module">Disponible</span>
         </div>
 
         <div class="plateau-jeu">
-            <h3>Contenu du jeu à définir</h3>
+            <h3>Explorez le campus et résolvez les énigmes</h3>
             <p>
-                Cette zone accueillera l'interface du jeu choisi :
-                plateau, énigme, quiz ou autre activité.
+                Vous avez 4 minutes pour résoudre les 8 énigmes cachées dans les bâtiments.
+                Trouvez toutes les bonnes réponses avant la fin du chronomètre !
             </p>
         </div>
 
         <div class="actions-jeu">
-            <a class="bouton bouton-primaire" href="#resultat">Lancer le jeu</a>
-            <a class="bouton bouton-secondaire" href="../../index.php">Quitter le jeu</a>
+            <a class="bouton bouton-primaire" href="will_you_escape.php">Lancer le jeu</a>
+            <a class="bouton bouton-secondaire" href="../../index.php">Retour à l'accueil</a>
         </div>
-    </section>
-
-    <section class="resultat" id="resultat">
-        <span class="resultat-icone">✓</span>
-
-        <div>
-            <p class="sur-titre">Résultat fictif</p>
-            <h2>Fin de la partie</h2>
-            <p>Cette zone présentera le résultat lorsque le jeu sera développé.</p>
-        </div>
-
-
     </section>
 </main>
 
 <footer>
     <p>SmartGames - SAE 3 BUT Informatique</p>
-    
 </footer>
 </body>
 </html>
