@@ -211,7 +211,9 @@
 
     /* GESTION DE LA PARTIE */
     // Temps global en secondes
-    let tempsGlobal = 240;
+    let tempsGlobal = localStorage.getItem("tempsGlobal") !== null
+        ? Number(localStorage.getItem("tempsGlobal"))
+        : 240;
 
     // Nombre total d'énigmes résolues
     let nombreEnigmesResolues = 0;
@@ -240,7 +242,8 @@
             nombreEnigmesTotal += batiments[id].enigmes.length;
         }
         nombreEnigmesResolues = 0;
-        tempsGlobal = 240;
+
+        //tempsGlobal = 240;
 
         actualiserStatus();
         afficherChrono();
@@ -251,6 +254,7 @@
     function demarrerChrono() {
         intervalGlobal = setInterval(() => {
             tempsGlobal--;
+            localStorage.setItem("tempsGlobal", tempsGlobal);
             afficherChrono();
             if (tempsGlobal <= 0) {
                 perdrePartie();
