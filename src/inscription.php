@@ -1,3 +1,9 @@
+<?php
+session_start();
+$nombre1=random_int(1,10);
+$nombre2=random_int(1,10);
+$_SESSION['captcha_reponse']=$nombre1+$nombre2;
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -40,7 +46,11 @@
             </p>
             <label for="confirmation-inscription-mdp">Confirmer le mot de passe</label>
             <input name="password_confirm" id="confirmation-inscription-mdp" type="password" placeholder="Confirmer le mot de passe" required>
-
+            <label for="captcha">
+                Vérification anti-robot : combien font
+                <?php echo $nombre1 . "+" . $nombre2;?>
+            </label>
+            <input type="number" name="captcha" id="captcha" placeholder="Votre réponse" required>
             <button class="bouton bouton-primaire bouton-large" type="submit">
               Créer mon compte
             </button>
@@ -48,6 +58,7 @@
 
 
         <?php
+
         if (isset($_GET['error'])) {
             if ($_GET['error'] == 1) {
                 echo "<p class='error-message'> Erreur : les mots de passe ne correspondent pas.</p>";
@@ -70,6 +81,9 @@
 	    if ($_GET['error'] == 6) {
                 echo "<p class='error-message'>Erreur : trop de tentatives d'inscription. Veuillez réessayer dans 24 heures.</p>";
             }
+        if ($_GET['error'] == "captcha") {
+            echo "<p class='error-message'>Réponse incorrecte au CAPTCHA.</p>";
+        }
         }
         ?>
 
