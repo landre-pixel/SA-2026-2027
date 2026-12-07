@@ -34,7 +34,7 @@
             Bienvenue dans <i>Will you escape ?</i> , vous venez de vous retrouvez enfermé dans l'IUT de Vélizy.<br>
             Le gardien est parti et a fermé la grille derrière lui MAIS il y a une clé cachée dans le campus...<br>
             Retrouvez la clé pour sortir, pour cela vous allez devoir résoudre les énigmes de chaque bâtiment.<br>
-            Prêt(e), c'est parti!!
+            Prêt(e), c'est parti !!
         </p>
     </div>
 
@@ -132,99 +132,78 @@
             nom: "Bâtiment 1",
             enigmes: [
                 {
-                    question: "Combien font 2 + 2 ?",
-                    reponse: "4"
-                },
-                {
-                    question: "Combien font 5 x 5 ?",
-                    reponse: "25"
+                    question: "Résoudre e^(2x-1) = e^3. Donner la valeur de x.",
+                    reponse: "2"
                 }
             ]
         },
+
         zone2: {
             nom: "Bâtiment 2",
             enigmes: [
                 {
-                    question: "Combien y a-t-il de bits dans un octet ?",
-                    reponse: "8"
+                    question: "Résoudre (x+2) × ln(x) = 0. Donner la solution.",
+                    reponse: "1"
                 }
             ]
         },
+
         zone3: {
             nom: "Bâtiment 3",
             enigmes: [
                 {
-                    question: "Quel langage structure une page web ?",
-                    reponse: "html"
-                },
-                {
-                    question: "Quel langage permet de styliser une page web ?",
-                    reponse: "css"
+                    question: "Résoudre 2^x = 256. Donner la valeur de x.",
+                    reponse: "8"
                 }
             ]
         },
+
         zone4: {
             nom: "Bâtiment 4",
             enigmes: [
                 {
-                    question: "Quel langage structure une page web ?",
-                    reponse: "html"
-                },
-                {
-                    question: "Quel langage permet de styliser une page web ?",
-                    reponse: "css"
+                    question: "Soit f(x) = 8x² + 13. Calculer f'(2).",
+                    reponse: "32"
                 }
             ]
         },
+
         zone5: {
             nom: "Bâtiment 5",
             enigmes: [
                 {
-                    question: "Quel langage structure une page web ?",
-                    reponse: "html"
-                },
-                {
-                    question: "Quel langage permet de styliser une page web ?",
-                    reponse: "css"
+                    question: "Trouver le nombre suivant : 1, 1, 2, 3, 5, 8, 13, ?",
+                    reponse: "21"
                 }
             ]
         },
+
         zone6: {
             nom: "Bâtiment 6",
             enigmes: [
                 {
-                    question: "Quel langage structure une page web ?",
-                    reponse: "html"
-                },
-                {
-                    question: "Quel langage permet de styliser une page web ?",
-                    reponse: "css"
+                    question: "Résoudre 4x - 5 = 33. Donner la valeur de x.",
+                    reponse: "9,5"
                 }
             ]
         },
+
         zone7: {
             nom: "Bâtiment 7",
             enigmes: [
                 {
-                    question: "Quel langage structure une page web ?",
-                    reponse: "html"
-                },
-                {
-                    question: "Quel langage permet de styliser une page web ?",
-                    reponse: "css"
+                    question: "Résoudre (3x-9)(2x+18) = 0. Donner les deux solutions séparées par 'et'.",
+                    reponse: "3 et -9"
                 }
             ]
         },
+
         zone8: {
             nom: "Bâtiment 8",
             enigmes: [
                 {
-                    question: "Quel langage structure une page web ?",
-                    reponse: "html"
-                },
-                {
-                    question: "Quel langage permet de styliser une page web ?",
-                    reponse: "css"
+                    question: "Calculer 15 % de 80.",
+                    reponse: "12"
                 }
             ]
         }
@@ -384,8 +363,25 @@
             ouvrirBatiment(zone.id);
         });
     });
+
     document.getElementById("valider_reponse")
         .addEventListener("click", verifierReponse);
+
+    document.getElementById("reponse")
+        .addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                verifierReponse();
+            }
+        });
+
+    // Gestion de la fermeture avec Échap
+    document.getElementById("enigme")
+        .addEventListener("cancel", function() {
+            batimentActuel = null;
+            indiceEnigme = 0;
+        });
+
 
     /* LANCEMENT DU JEU */
     initialiserJeu();
