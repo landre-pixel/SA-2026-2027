@@ -20,17 +20,16 @@ session_start();
     <nav>
         <a class="actif" href="index.php">Accueil</a>
         <a href="#jeux">Jeux</a>
-      <?php
-      if (isset($_SESSION['login'])) {
-        echo "<a class='bouton bouton-secondaire' href='site_web/src/deconnexion.php'>Déconnexion</a>
-        <a class='bouton bouton-profil' href='site_web/src/profil.php'>Profil</a>";
-      } else {
-        echo "<a class='bouton bouton-secondaire' href='site_web/src/connexion.php'>Connexion</a>
-        <a class='bouton bouton-profil' href='site_web/src/connexion.php'>Profil</a>";
-      } ?>
-
+        <?php
+        if (isset($_SESSION['login'])) {
+            echo "<a class='bouton bouton-secondaire' href='site_web/src/deconnexion.php'>Déconnexion</a>
+            <a class='bouton bouton-profil' href='site_web/src/profil.php'>Profil</a>";
+        } else {
+            echo "<a class='bouton bouton-secondaire' href='site_web/src/connexion.php'>Connexion</a>
+            <a class='bouton bouton-profil' href='site_web/src/connexion.php'>Profil</a>";
+        }
+        ?>
     </nav>
-
 </header>
 
 <main>
@@ -45,67 +44,74 @@ session_start();
             </p>
 
             <div class="actions">
-              <?php
-              if (isset($_SESSION['login'])) {
-                echo "<a class='bouton bouton-primaire' href='site_web/src/jeux.php'>Jouer</a>";
-              } else {
-                echo "<a class='bouton bouton-primaire' href='site_web/src/connexion.php'>Se connecter pour jouer</a>";
-              }
-              ?>
-              <a class="lien-simple" href="#jeux">Découvrir les jeux</a>
+                <?php
+                if (isset($_SESSION['login'])) {
+                    echo "<a class='bouton bouton-primaire' href='site_web/src/will_you_escape.php'>Jouer</a>";
+                } else {
+                    echo "<a class='bouton bouton-primaire' href='site_web/src/connexion.php'>Se connecter pour jouer</a>";
+                }
+                ?>
+                <a class="lien-simple" href="#jeux">Découvrir les jeux</a>
             </div>
         </div>
     </section>
 
     <?php
     if (!isset($_SESSION['login'])) {
-      echo "<section class='presentation'>
-        <article>
-            <span class='numero'>01</span>
-            <h2>Connectez-vous</h2>
-            <p>Accédez à votre espace joueur pour retrouver les modules de la plateforme.</p>
-        </article>
+        echo "<section class='presentation'>
+            <article>
+                <span class='numero'>01</span>
+                <h2>Connectez-vous</h2>
+                <p>Accédez à votre espace joueur pour retrouver les modules de la plateforme.</p>
+            </article>
 
-        <article>
-            <span class='numero'>02</span>
-            <h2>Choisissez un jeu</h2>
-            <p>Parcourez les jeux disponibles et sélectionnez celui qui vous intéresse.</p>
-        </article>
+            <article>
+                <span class='numero'>02</span>
+                <h2>Choisissez un jeu</h2>
+                <p>Parcourez les jeux disponibles et sélectionnez celui qui vous intéresse.</p>
+            </article>
 
-        <article>
-            <span class='numero'>03</span>
-            <h2>Participez</h2>
-            <p>Lancez un jeu, relevez les défis et consultez les résultats.</p>
-        </article>
+            <article>
+                <span class='numero'>03</span>
+                <h2>Participez</h2>
+                <p>Lancez un jeu, relevez les défis et consultez les résultats.</p>
+            </article>
         </section>";
-      }
+    }
     ?>
 
     <section class="section-jeux" id="jeux">
         <div class="titre-section">
             <div>
                 <p class="sur-titre">Les modules disponibles</p>
-                <h2><?php if (isset($_SESSION['login'])) { echo "Bienvenue " . $_SESSION['login']. ", ";}?>Choisissez votre jeu</h2>
+                <h2>
+                    <?php
+                    if (isset($_SESSION['login'])) {
+                        echo "Bienvenue " . htmlspecialchars($_SESSION['login'], ENT_QUOTES, 'UTF-8') . ", ";
+                    }
+                    ?>
+                    Choisissez votre jeu
+                </h2>
             </div>
-          <?php
-          if (!isset($_SESSION['login'])) {
-            echo "<p class='info-acces'>Connexion joueur requise</p>";
-          }
-          ?>
 
+            <?php
+            if (!isset($_SESSION['login'])) {
+                echo "<p class='info-acces'>Connexion joueur requise</p>";
+            }
+            ?>
         </div>
 
         <div class="grille-jeux">
             <article class="carte-jeu couleur-bleue">
                 <div class="icone-jeu">1</div>
                 <p class="type-jeu">Module 1</p>
-                <h3>Jeu 1</h3>
-                <p>Contenu du module à définir.</p>
+                <h3>Will you escape ?</h3>
+                <p>Explorez le plan de l'IUT et résolvez les énigmes avant la fin du chronomètre.</p>
                 <?php
                 if (isset($_SESSION['login'])) {
-                  echo "<a href='site_web/src/jeux.php'>Accéder au jeu <span>→</span></a>";
+                    echo "<a href='site_web/src/will_you_escape.php'>Accéder au jeu <span>→</span></a>";
                 } else {
-                  echo "<a href='site_web/src/connexion.php'>Accéder au jeu <span>→</span></a>";
+                    echo "<a href='site_web/src/connexion.php'>Accéder au jeu <span>→</span></a>";
                 }
                 ?>
             </article>
@@ -117,9 +123,9 @@ session_start();
                 <p>Contenu du module à définir.</p>
                 <?php
                 if (isset($_SESSION['login'])) {
-                  echo "<a href='site_web/src/jeux.php'>Accéder au jeu <span>→</span></a>";
+                    echo "<a href='site_web/src/jeux.php'>Accéder au jeu <span>→</span></a>";
                 } else {
-                  echo "<a href='site_web/src/connexion.php'>Accéder au jeu <span>→</span></a>";
+                    echo "<a href='site_web/src/connexion.php'>Accéder au jeu <span>→</span></a>";
                 }
                 ?>
             </article>
@@ -131,9 +137,9 @@ session_start();
                 <p>Contenu du module à définir.</p>
                 <?php
                 if (isset($_SESSION['login'])) {
-                  echo "<a href='site_web/src/jeux.php'>Accéder au jeu <span>→</span></a>";
+                    echo "<a href='site_web/src/jeux.php'>Accéder au jeu <span>→</span></a>";
                 } else {
-                  echo "<a href='site_web/src/connexion.php'>Accéder au jeu <span>→</span></a>";
+                    echo "<a href='site_web/src/connexion.php'>Accéder au jeu <span>→</span></a>";
                 }
                 ?>
             </article>
