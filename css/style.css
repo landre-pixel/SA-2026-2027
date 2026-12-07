@@ -95,7 +95,7 @@ nav a:hover,nav .actif{color:var(--bleu);font-weight:bold}
     flex:1;padding:65px 24px;display:grid;place-items:center;
     background:linear-gradient(135deg,var(--clair),var(--fond))
 }
-.carte-connexion{width:min(100%,465px);padding:35px;box-shadow:0 10px 30px #264b911f}
+.carte-connexion{width: min(100%,465px);padding:35px;box-shadow:0 10px 30px #264b911f}
 .retour{display:inline-block;margin-bottom:30px;color:var(--secondaire);font-size:.9rem}
 .carte-connexion h1{margin-bottom:9px;color:var(--fonce);font-size:2rem}
 .carte-connexion>p:not(.sur-titre):not(.note-maquette):not(.confirmation-mdp):not(.lien-inscription){color:var(--secondaire)}

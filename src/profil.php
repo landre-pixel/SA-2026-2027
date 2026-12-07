@@ -114,7 +114,7 @@ deconnecter($connexion);
         <section class="carte-profil carte-securite">
             <h2>Sécurité du compte</h2>
             <p>Votre mot de passe peut être modifié à tout moment.</p>
-            <a class="bouton bouton-profil" href="#mot-de-passe">
+            <a class="bouton bouton-profil" href="#nouveau-mdp">
                 Modifier mon mot de passe
             </a>
         </section>
