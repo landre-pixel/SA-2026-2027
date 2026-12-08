@@ -104,6 +104,8 @@ if (!isset($_SESSION["login"])) {
 </footer>
 
 <script>
+    const loginJoueur = <?= json_encode($_SESSION["login"]) ?>;
+
     const batiments = {
         zone1:{nom:"Bâtiment 1",enigmes:[{question:"Résoudre \\(e^{2x-1}=e^3\\). Donner la valeur de x.",reponse:"2"}]},
         zone2:{nom:"Bâtiment 2",enigmes:[{question:"Résoudre \\((x+2)\\times\\ln(x)=0\\). Donner la solution.",reponse:"1"}]},
@@ -115,7 +117,11 @@ if (!isset($_SESSION["login"])) {
         zone8:{nom:"Bâtiment 8",enigmes:[{question:"Calculer \\(15\\%\\) de 80.",reponse:"12"}]}
     };
 
-    const CLE_SAUVEGARDE = "willYouEscapeSave";
+    // Une sauvegarde distincte pour chaque compte connecté.
+    const CLE_SAUVEGARDE = "willYouEscapeSave_" + loginJoueur;
+
+    // Supprime l'ancienne sauvegarde commune, qui pouvait être partagée entre les comptes.
+    localStorage.removeItem("willYouEscapeSave");
     let sauvegarde = null;
     try {
         sauvegarde = JSON.parse(localStorage.getItem(CLE_SAUVEGARDE) || "null");
@@ -248,9 +254,20 @@ if (!isset($_SESSION["login"])) {
     function verifierReponse() {
         if (partieTerminee || batimentActuel === null) return;
         const enigme = batiments[batimentActuel].enigmes[indiceEnigme];
-        const saisie = document.getElementById("reponse").value.trim().toLowerCase();
+        const saisie = document.getElementById("reponse").value
+            .trim()
+            .toLowerCase()
+            .replace(",", ".");
 
-        if (enigme.reponse.includes(saisie)) {
+        const bonnesReponses = Array.isArray(enigme.reponse)
+            ? enigme.reponse
+            : [enigme.reponse];
+
+        const reponseCorrecte = saisie !== "" && bonnesReponses.some(reponse =>
+            String(reponse).trim().toLowerCase().replace(",", ".") === saisie
+        );
+
+        if (reponseCorrecte) {
             const feedback = document.getElementById("feedback-reponse");
             feedback.textContent = "Bien joué !";
             feedback.className = "feedback-reussite";
