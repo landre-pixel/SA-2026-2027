@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 if (!isset($_SESSION["login"])) {
@@ -12,6 +13,25 @@ if (!isset($_SESSION["login"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Will you escape ?</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script>
+        window.MathJax = {
+            tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}, startup: {typeset: false}};
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        const mathJaxReady = new Promise(resolve => {
+            const scriptMathJax = document.querySelector('script[src*="tex-mml-chtml.js"]');
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                resolve();
+            } else if (scriptMathJax) {
+                scriptMathJax.addEventListener("load", resolve, { once: true });
+                scriptMathJax.addEventListener("error", () => {
+                    console.error("Impossible de charger MathJax.");
+                }, { once: true });
+            }
+        });
+    </script>
 </head>
 <body>
 <header class="entete">
@@ -85,14 +105,14 @@ if (!isset($_SESSION["login"])) {
 
 <script>
     const batiments = {
-        zone1:{nom:"Bâtiment 1",enigmes:[{question:"Résoudre e^(2x-1) = e^3. Donner la valeur de x.",reponse:"2"}]},
-        zone2:{nom:"Bâtiment 2",enigmes:[{question:"Résoudre (x+2) × ln(x) = 0. Donner la solution.",reponse:"1"}]},
-        zone3:{nom:"Bâtiment 3",enigmes:[{question:"Résoudre 2^x = 256. Donner la valeur de x.",reponse:"8"}]},
-        zone4:{nom:"Bâtiment 4",enigmes:[{question:"Soit f(x) = 8x² + 13. Calculer f'(2).",reponse:"32"}]},
+        zone1:{nom:"Bâtiment 1",enigmes:[{question:"Résoudre \\(e^{2x-1}=e^3\\). Donner la valeur de x.",reponse:"2"}]},
+        zone2:{nom:"Bâtiment 2",enigmes:[{question:"Résoudre \\((x+2)\\times\\ln(x)=0\\). Donner la solution.",reponse:"1"}]},
+        zone3:{nom:"Bâtiment 3",enigmes:[{question:"Résoudre \\(2^x=256\\). Donner la valeur de x.",reponse:"8"}]},
+        zone4:{nom:"Bâtiment 4",enigmes:[{question:"Soit \\(f(x)=8x^2+13\\). Calculer \\(f'(2)\\).",reponse:"32"}]},
         zone5:{nom:"Bâtiment 5",enigmes:[{question:"Trouver le nombre suivant : 1, 1, 2, 3, 5, 8, 13, ?",reponse:"21"}]},
-        zone6:{nom:"Bâtiment 6",enigmes:[{question:"Résoudre 4x - 5 = 33. Donner la valeur de x.",reponse:"9,5"}]},
-        zone7:{nom:"Bâtiment 7",enigmes:[{question:"Résoudre (3x-9)(2x+18) = 0. Donner les deux solutions séparées par 'et'.",reponse:"3 et -9"}]},
-        zone8:{nom:"Bâtiment 8",enigmes:[{question:"Calculer 15 % de 80.",reponse:"12"}]}
+        zone6:{nom:"Bâtiment 6",enigmes:[{question:"Résoudre \\(4x-5=33\\). Donner la valeur de x.",reponse:["9,5","9.5","9.50","9,50"]}]},
+        zone7:{nom:"Bâtiment 7",enigmes:[{question:"Résoudre \\((3x-9)(2x+18)=0\\). Donner les deux solutions séparées par 'et'.",reponse:"3 et -9"}]},
+        zone8:{nom:"Bâtiment 8",enigmes:[{question:"Calculer \\(15\\%\\) de 80.",reponse:"12"}]}
     };
 
     const CLE_SAUVEGARDE = "willYouEscapeSave";
@@ -206,7 +226,8 @@ if (!isset($_SESSION["login"])) {
 
     function afficherEnigme() {
         const enigme = batiments[batimentActuel].enigmes[indiceEnigme];
-        document.getElementById("question").textContent = enigme.question;
+        const questionElement = document.getElementById("question");
+        questionElement.textContent = enigme.question;
         document.getElementById("reponse").value = "";
         document.getElementById("reponse").disabled = false;
         document.getElementById("valider_reponse").disabled = false;
@@ -215,6 +236,13 @@ if (!isset($_SESSION["login"])) {
         feedback.className = "";
         document.getElementById("enigme").showModal();
         document.getElementById("reponse").focus();
+
+        mathJaxReady.then(() => {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetClear([questionElement]);
+                return MathJax.typesetPromise([questionElement]);
+            }
+        }).catch(erreur => console.error("Erreur MathJax :", erreur));
     }
 
     function verifierReponse() {
@@ -222,7 +250,7 @@ if (!isset($_SESSION["login"])) {
         const enigme = batiments[batimentActuel].enigmes[indiceEnigme];
         const saisie = document.getElementById("reponse").value.trim().toLowerCase();
 
-        if (saisie === enigme.reponse.toLowerCase()) {
+        if (enigme.reponse.includes(saisie)) {
             const feedback = document.getElementById("feedback-reponse");
             feedback.textContent = "Bien joué !";
             feedback.className = "feedback-reussite";
