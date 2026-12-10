@@ -26,7 +26,7 @@ if (isset($_POST["password"], $_POST["password_confirm"])) {
         $db = mysqli_select_db($connexion, $base);
 
         if ($db) {
-            $sql = "UPDATE $table SET passwd = ? WHERE login = ?";
+            $sql = "UPDATE $table SET passwd = ? WHERE login_u = ?";
             $stmt = mysqli_prepare($connexion, $sql);
             
             if ($stmt) {

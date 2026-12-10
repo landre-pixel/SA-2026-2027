@@ -66,7 +66,7 @@ if (isset($_POST["login"], $_POST["password"], $_POST["password_confirm"])) {
                 mysqli_stmt_bind_param($stmtIp, "s", $ip);
                 mysqli_stmt_execute($stmtIp);
                 mysqli_stmt_close($stmtIp);
-                $sql = "SELECT * FROM $table WHERE login = ?";
+                $sql = "SELECT * FROM $table WHERE login_u = ?";
                 $stmt = mysqli_prepare($connexion, $sql);
                 mysqli_stmt_bind_param($stmt, "s", $login);
                 mysqli_stmt_execute($stmt);
@@ -83,7 +83,7 @@ if (isset($_POST["login"], $_POST["password"], $_POST["password_confirm"])) {
 
                     $role = "joueur";
 
-                    $sql2 = "INSERT INTO $table (login, passwd, role) VALUES (?, ?, ?)";
+                    $sql2 = "INSERT INTO $table (login_u, passwd, role) VALUES (?, ?, ?)";
                     $stmt2 = mysqli_prepare($connexion, $sql2);
                     mysqli_stmt_bind_param($stmt2, "sss", $login, $password, $role);
                     $resultat2 = mysqli_stmt_execute($stmt2);
@@ -93,6 +93,18 @@ if (isset($_POST["login"], $_POST["password"], $_POST["password_confirm"])) {
 
                         $_SESSION["login"] = $login;
                         $_SESSION["role"] = $role;
+                        $_SESSION["id_u"] = (int)mysqli_insert_id($connexion);
+
+                        // Associe la tentative d'inscription réussie au compte créé.
+                        $sqlTentative = "UPDATE tentatives_inscription
+                                         SET id_u = ?
+                                         WHERE ip_address = ? AND id_u IS NULL
+                                         ORDER BY id_t DESC
+                                         LIMIT 1";
+                        $stmtTentative = mysqli_prepare($connexion, $sqlTentative);
+                        mysqli_stmt_bind_param($stmtTentative, "is", $_SESSION["id_u"], $ip);
+                        mysqli_stmt_execute($stmtTentative);
+                        mysqli_stmt_close($stmtTentative);
 
                         mysqli_stmt_close($stmt2);
                         deconnecter($connexion);

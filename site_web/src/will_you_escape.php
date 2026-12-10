@@ -88,6 +88,18 @@ if (!isset($_SESSION["login"])) {
         </form>
     </dialog>
 
+    <dialog id="deja_fait">
+        <h2>Attention !</h2>
+        <p>Vous avez déjà fait ce bâtiment, vous ne pouvez pas le refaire !</p>
+        <button id="retour_au_jeu" type="button">Retour</button>
+    </dialog>
+
+    <dialog id="mauvaise_reponse">
+        <h2>Mauvaise réponse !</h2>
+        <p>Retente ta chance !</p>
+        <button id="nouvelle_tentative" type="button">Retour</button>
+    </dialog>
+
     <div id="ecran-fin" class="ecran-fin">
         <div class="contenu-fin">
             <h1 id="titre-fin"></h1>
@@ -222,7 +234,7 @@ if (!isset($_SESSION["login"])) {
     function ouvrirBatiment(id) {
         if (partieTerminee || batimentActuel !== null) return;
         if (batimentsTermines.includes(id)) {
-            alert("Vous avez déjà eu la bonne réponse à l'énigme de ce bâtiment !");
+            document.getElementById("deja_fait").showModal();
             return;
         }
         batimentActuel = id;
@@ -284,7 +296,7 @@ if (!isset($_SESSION["login"])) {
                 enigmeSuivante();
             }, 800);
         } else {
-            alert("Mauvaise réponse ! Réessayez.");
+            document.getElementById("mauvaise_reponse").showModal();
         }
     }
 
@@ -409,6 +421,15 @@ if (!isset($_SESSION["login"])) {
                 sauvegarderPartie();
             }
         });
+    });
+
+    document.getElementById("retour_au_jeu").addEventListener("click", () => {
+        document.getElementById("deja_fait").close();
+    });
+
+    document.getElementById("nouvelle_tentative").addEventListener("click", () => {
+        document.getElementById("mauvaise_reponse").close();
+        document.getElementById("reponse").focus();
     });
 
     initialiserJeu();

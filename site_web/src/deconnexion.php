@@ -6,7 +6,7 @@ if (!empty($_SESSION["login"])) {
     $connexion = connecter("localhost", "sae26_user", "password");
     if ($connexion) {
         if (mysqli_select_db($connexion, "sae26")) {
-            $sqlClear = "UPDATE users SET remember_token = NULL WHERE login = ?";
+            $sqlClear = "UPDATE users SET remember_token = NULL WHERE login_u = ?";
             $stmtClear = mysqli_prepare($connexion, $sqlClear);
             mysqli_stmt_bind_param($stmtClear, "s", $_SESSION["login"]);
             mysqli_stmt_execute($stmtClear);

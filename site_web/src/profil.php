@@ -14,22 +14,23 @@ mysqli_select_db($connexion, "sae26");
 $loginSession = $_SESSION["login"];
 $login = htmlspecialchars($loginSession, ENT_QUOTES, "UTF-8");
 
-// Récupération de la date d'inscription
-$sql = "SELECT date_inscription FROM users WHERE login = ?";
+$sql = "SELECT id_u, date_inscription FROM users WHERE login_u = ?";
 $stmt = mysqli_prepare($connexion, $sql);
 mysqli_stmt_bind_param($stmt, "s", $loginSession);
 mysqli_stmt_execute($stmt);
 $resultat = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($resultat);
+$idUtilisateur = (int)($user["id_u"] ?? 0);
 $dateInscription = $user["date_inscription"] ?? null;
+$_SESSION["id_u"] = $idUtilisateur;
 mysqli_stmt_close($stmt);
 
 // Nombre de parties terminées
 $sql = "SELECT COUNT(*) AS total
         FROM resultats_jeux
-        WHERE login = ?";
+        WHERE id_u = ?";
 $stmt = mysqli_prepare($connexion, $sql);
-mysqli_stmt_bind_param($stmt, "s", $loginSession);
+mysqli_stmt_bind_param($stmt, "i", $idUtilisateur);
 mysqli_stmt_execute($stmt);
 $resultat = mysqli_stmt_get_result($stmt);
 $partiesTerminees = (int) (mysqli_fetch_assoc($resultat)["total"] ?? 0);
@@ -38,9 +39,9 @@ mysqli_stmt_close($stmt);
 // Nombre de jeux actuellement en cours
 $sql = "SELECT COUNT(*) AS total
         FROM parties_en_cours
-        WHERE login = ?";
+        WHERE id_u = ?";
 $stmt = mysqli_prepare($connexion, $sql);
-mysqli_stmt_bind_param($stmt, "s", $loginSession);
+mysqli_stmt_bind_param($stmt, "i", $idUtilisateur);
 mysqli_stmt_execute($stmt);
 $resultat = mysqli_stmt_get_result($stmt);
 $jeuxEnCours = (int) (mysqli_fetch_assoc($resultat)["total"] ?? 0);
@@ -49,11 +50,11 @@ mysqli_stmt_close($stmt);
 // Historique des cinq dernières parties terminées
 $sql = "SELECT jeu, resultat, enigmes_resolues, temps_restant, date_fin
         FROM resultats_jeux
-        WHERE login = ?
+        WHERE id_u = ?
         ORDER BY date_fin DESC
         LIMIT 5";
 $stmt = mysqli_prepare($connexion, $sql);
-mysqli_stmt_bind_param($stmt, "s", $loginSession);
+mysqli_stmt_bind_param($stmt, "i", $idUtilisateur);
 mysqli_stmt_execute($stmt);
 $resultat = mysqli_stmt_get_result($stmt);
 $historique = [];
@@ -65,10 +66,10 @@ mysqli_stmt_close($stmt);
 // Parties actuellement en cours
 $sql = "SELECT jeu, enigmes_resolues, temps_restant, date_maj
         FROM parties_en_cours
-        WHERE login = ?
+        WHERE id_u = ?
         ORDER BY date_maj DESC";
 $stmt = mysqli_prepare($connexion, $sql);
-mysqli_stmt_bind_param($stmt, "s", $loginSession);
+mysqli_stmt_bind_param($stmt, "i", $idUtilisateur);
 mysqli_stmt_execute($stmt);
 $resultat = mysqli_stmt_get_result($stmt);
 $partiesActuelles = [];

@@ -14,7 +14,7 @@ if (isset($_POST["login"], $_POST["password"])) {
         $db = mysqli_select_db($connexion, $base);
 
         if ($db) {
-            $sql = "SELECT * FROM $table WHERE login = ?";
+            $sql = "SELECT * FROM $table WHERE login_u = ?";
             $stmt = mysqli_prepare($connexion, $sql);
             mysqli_stmt_bind_param($stmt, "s", $login);
             mysqli_stmt_execute($stmt);
@@ -27,13 +27,14 @@ if (isset($_POST["login"], $_POST["password"])) {
                 if ($password == $row["passwd"]) {
                     session_regenerate_id(true);
 
-                    $_SESSION["login"] = $row["login"];
+                    $_SESSION["login"] = $row["login_u"];
+                    $_SESSION["id_u"] = (int)$row["id_u"];
                     $_SESSION["role"] = $row["role"];
 
                     $token = bin2hex(random_bytes(32));
-                    $sqlToken = "UPDATE $table SET remember_token = ? WHERE login = ?";
+                    $sqlToken = "UPDATE $table SET remember_token = ? WHERE login_u = ?";
                     $stmtToken = mysqli_prepare($connexion, $sqlToken);
-                    mysqli_stmt_bind_param($stmtToken, "ss", $token, $row["login"]);
+                    mysqli_stmt_bind_param($stmtToken, "ss", $token, $row["login_u"]);
                     mysqli_stmt_execute($stmtToken);
                     mysqli_stmt_close($stmtToken);
 
