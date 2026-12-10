@@ -102,7 +102,7 @@ if (!isset($_SESSION["login"])) {
 
     <div id="ecran-fin" class="ecran-fin">
         <div class="contenu-fin">
-            <h1 id="titre-fin"></h1>
+            <h1 id="titre-fin">Fin de partie</h1>
             <p id="message-fin"></p>
             <p id="score-fin"></p>
             <a href="../../index.php" class="bouton bouton-primaire">Retour à l'accueil</a>
