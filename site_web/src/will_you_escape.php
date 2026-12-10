@@ -112,7 +112,6 @@ if (!isset($_SESSION["login"])) {
 
 <footer>
     <p>SmartGames - SAE 3 BUT Informatique</p>
-    <a href="../../index.php">Accueil</a>
 </footer>
 
 <script>
