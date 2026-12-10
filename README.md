@@ -1,54 +1,97 @@
-# SmartGames - SAE 3 BUT Informatique
+# SmartGames – SAE 3 | BUT Informatique
 
-## Présentation
+## Présentation du projet
 
-SmartGames est une maquette statique d'une plateforme de jeux et de défis réalisée dans le cadre de la SAE 3 du BUT Informatique.
+SmartGames est une plateforme web de jeux et de défis développée dans le cadre de la SAE 3 du BUT Informatique.
 
-Le projet présente le parcours principal d'un joueur : consultation de la plateforme, connexion, puis accès à un module de jeu.
+L'objectif du projet est de proposer une plateforme permettant aux utilisateurs d'accéder à différents jeux, de résoudre des énigmes et de consulter leur progression.
 
-## Fonctionnalités de la maquette
+Le site comprend un système de gestion des utilisateurs, un espace personnel ainsi que plusieurs fonctionnalités liées aux jeux.
 
-- Page d'accueil avec présentation de la plateforme.
-- Affichage de plusieurs modules de jeux.
-- Page de connexion fictive.
-- Redirection fictive vers un module de jeu.
-- Zone réservée au futur contenu du jeu.
-- Affichage d'un résultat fictif.
-- Interface adaptée aux téléphones et aux ordinateurs.
+## Fonctionnalités
+
+### Gestion des utilisateurs
+- Création d'un compte utilisateur.
+- Connexion et déconnexion.
+- Gestion du profil.
+- Modification du mot de passe.
+- Gestion des rôles et des accès.
+
+### Jeux et progression
+- Accès aux différents modules de jeux.
+- Jeu « Will You Escape? » basé sur la résolution d'énigmes.
+- Vérification automatique des réponses.
+- Chronomètre et suivi de la progression.
+- Sauvegarde des parties en cours.
+- Enregistrement des résultats des parties terminées.
+
+### Administration
+- Gestion des utilisateurs selon les rôles.
+- Consultation des données liées aux comptes et aux parties.
 
 ## Technologies utilisées
 
-- HTML
-- CSS
+| Technologie | Utilisation |
+|---|---|
+| HTML5 | Structure des pages |
+| CSS3 | Mise en forme et responsive design |
+| JavaScript | Interactions et logique des jeux |
+| PHP | Traitement côté serveur |
+| MariaDB | Gestion de la base de données |
+| Git / GitHub | Gestion des versions |
 
 ## Arborescence du projet
 
-maquette-sae3/
-├── index.html
-├── connexion.html
-├── jeux.html
-├── css/
-│   └── style.css
-├── fonts/
-│   ├── BloggerSans-Italic.otf
-│   └── ComputerSpeakv03Regular.ttf
-├── logo/
-│   └── logo-gaming-5-membres.png
-└── README.md
+```text
+SmartGames_RPI/
+│
+├── index.php
+│
+└── site_web/
+    ├── analyse/
+    ├── conceptions/
+    ├── css/
+    │   └── style.css
+    ├── fonts/
+    ├── img/
+    ├── spec/
+    └── src/
+        ├── action_connexion.php
+        ├── action_inscription.php
+        ├── adminsys.php
+        ├── connexion.php
+        ├── deconnexion.php
+        ├── enregistrer_resultat.php
+        ├── fonctions.php
+        ├── inscription.php
+        ├── jeux.php
+        ├── profil.php
+        ├── update_passwd.php
+        └── will_you_escape.php
+```
 
-## Lancer le projet
+## Installation et lancement
 
-1. Télécharger ou cloner le dépôt.
-2. Ouvrir le fichier `index.html` dans un navigateur web.
+### 1. Cloner le dépôt
 
-Aucun serveur, compte utilisateur ou base de données n'est nécessaire pour cette maquette.
+```bash
+git clone https://github.com/landre-pixel/SA-2026-2027.git
+```
 
-## Navigation
+### 2. Configurer l'environnement
 
-Accueil → Connexion → Jeu 1
+Le lancement du projet nécessite :
+- Un serveur web compatible avec PHP (Apache recommandé).
+- PHP avec l'extension MySQLi.
+- Une base de données MariaDB.
 
+### 3. Configurer la base de données
 
-La connexion est volontairement simulée : le bouton de connexion redirige vers la page `jeux.html`.
+Importer la base de données dans MariaDB, puis vérifier les paramètres de connexion dans `site_web/src/fonctions.php`.
+
+### 4. Accéder au site
+
+Démarrer Apache et MariaDB, puis ouvrir le navigateur à l'adresse correspondant à l'installation locale du projet.
 
 ## Membres du groupe
 
@@ -58,10 +101,13 @@ La connexion est volontairement simulée : le bouton de connexion redirige vers 
 - LAPERS Rose
 - MEIRA Alexandre
 
-## Évolutions prévues
+## Évolutions possibles
 
-- Ajout des vrais jeux et de leurs règles.
-- Création d'une base de données.
-- Authentification réelle des utilisateurs.
-- Gestion des profils joueurs.
-- Affichage des scores et des résultats.
+- Développement de nouveaux jeux.
+- Amélioration de l'espace administrateur.
+- Ajout de statistiques sur les performances des joueurs.
+- Amélioration de l'expérience utilisateur.
+
+---
+
+Projet réalisé dans le cadre de la SAE 3 – BUT Informatique.
