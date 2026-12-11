@@ -140,13 +140,13 @@ if (!isset($_SESSION["login"])) {
         sauvegarde = null;
     }
     if (!sauvegarde || typeof sauvegarde !== "object") {
-        sauvegarde = {tempsGlobal:240,batimentsTermines:[]};
+        sauvegarde = {tempsGlobal:210,batimentsTermines:[]};
     }
 
     let batimentsTermines = Array.isArray(sauvegarde.batimentsTermines)
         ? sauvegarde.batimentsTermines.filter(id => batiments[id]) : [];
     let tempsGlobal = Number.isFinite(Number(sauvegarde.tempsGlobal))
-        ? Math.max(0,Math.min(240,Number(sauvegarde.tempsGlobal))) : 240;
+        ? Math.max(0,Math.min(210,Number(sauvegarde.tempsGlobal))) : 210;
 
     let nombreEnigmesResolues = 0;
     let nombreEnigmesTotal = 0;

@@ -42,7 +42,7 @@ if ($idUtilisateur <= 0) {
 $jeu = "Will you escape";
 $action = $_POST["action"] ?? "";
 $enigmes = max(0, min(8, (int)($_POST["enigmes_resolues"] ?? 0)));
-$temps = max(0, min(240, (int)($_POST["temps_restant"] ?? 0)));
+$temps = max(0, min(210, (int)($_POST["temps_restant"] ?? 0)));
 
 if ($action === "sauvegarder") {
     $sql = "INSERT INTO parties_en_cours
