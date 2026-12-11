@@ -124,7 +124,7 @@ if (!isset($_SESSION["login"])) {
         zone4:{nom:"Bâtiment 4",enigmes:[{question:"Soit \\(f(x)=8x^2+13\\). Calculer \\(f'(2)\\).",reponse:"32"}]},
         zone5:{nom:"Bâtiment 5",enigmes:[{question:"Trouver le nombre suivant : 1, 1, 2, 3, 5, 8, 13, ?",reponse:"21"}]},
         zone6:{nom:"Bâtiment 6",enigmes:[{question:"Résoudre \\(4x-5=33\\). Donner la valeur de x.",reponse:["9,5","9.5","9.50","9,50"]}]},
-        zone7:{nom:"Bâtiment 7",enigmes:[{question:"Résoudre \\((3x-9)(2x+18)=0\\). Donner les deux solutions séparées par 'et'.",reponse:"3 et -9"}]},
+        zone7:{nom:"Bâtiment 7",enigmes:[{question:"Résoudre \\((3x-9)(2x+18)=0\\). Donner les deux solutions séparées par 'et'.",reponse:["3 et -9","-9 et 3"]}]},
         zone8:{nom:"Bâtiment 8",enigmes:[{question:"Calculer \\(15\\%\\) de 80.",reponse:"12"}]}
     };
 
