@@ -19,13 +19,14 @@ session_start();
 
     <nav>
         <a class="actif" href="index.php">Accueil</a>
-        <a href="#jeux">Jeux</a>
         <?php
         if (isset($_SESSION['login'])) {
-            echo "<a class='bouton bouton-secondaire' href='site_web/src/deconnexion.php'>Déconnexion</a>
+            echo "<a href='site_web/src/jeux.php'>Jeux</a>
+	    <a class='bouton bouton-secondaire' href='site_web/src/deconnexion.php'>Déconnexion</a>
             <a class='bouton bouton-profil' href='site_web/src/profil.php'>Profil</a>";
         } else {
-            echo "<a class='bouton bouton-secondaire' href='site_web/src/connexion.php'>Connexion</a>
+            echo "<a href='site_web/src/connexion.php'>Jeux</a>
+	    <a class='bouton bouton-secondaire' href='site_web/src/connexion.php'>Connexion</a>
             <a class='bouton bouton-profil' href='site_web/src/connexion.php'>Profil</a>";
         }
         ?>
@@ -50,8 +51,12 @@ session_start();
                 } else {
                     echo "<a class='bouton bouton-primaire' href='site_web/src/connexion.php'>Se connecter pour jouer</a>";
                 }
+                if (isset($_SESSION['login'])) {
+                    echo "<a class='lien-simple' href='site_web/src/jeux.php'>Découvrir les jeux</a>";
+                } else {
+                    echo "<a class='lien-simple' href='site_web/src/connexion.php'>Découvrir les jeux</a>";
+                }
                 ?>
-                <a class="lien-simple" href="#jeux">Découvrir les jeux</a>
             </div>
         </div>
     </section>
